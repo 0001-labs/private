@@ -8,7 +8,8 @@
     "test": "vitest run --dir test",
     "check": "tsc --noEmit",
     "build": "tsc --project tsconfig.build.json",
-    "prepack": "npm run build"
+    "prepack": "npm run build",
+    "release": "node scripts/release.mjs"
   },
   "dependencies": {
     "@noble/ciphers": "2.4.0",

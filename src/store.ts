@@ -62,6 +62,23 @@ export class VaultTables {
       return { version };
     });
   }
+  leave(expected: number, inbox: string[], restore: (version: number) => void) {
+    if (!Array.isArray(inbox) || inbox.some((id) => typeof id !== "string" || id.length > 64)) throw Error("Refused: unknown inbox");
+    return this.transaction(() => {
+      if (!this.meta()) throw Error("Refused: these records are not locked");
+      const current = this.version();
+      if (expected !== current) throw Error("Conflict: another device changed these records. Reload before saving.");
+      const waiting = this.sql.exec<{ id: string }>("SELECT id FROM sealed").toArray().map((r) => r.id);
+      if (waiting.length !== inbox.length || waiting.some((id) => !inbox.includes(id))) throw Error("Conflict: something arrived for these records meanwhile. Try again.");
+      this.sql.exec("DELETE FROM vault_rows");
+      this.sql.exec("DELETE FROM vault_files");
+      this.sql.exec("DELETE FROM sealed");
+      this.sql.exec("DELETE FROM vault");
+      const version = current + 1;
+      restore(version);
+      return { version };
+    });
+  }
   write(put: VaultRow[], del: string[], expected: number, refuse: readonly string[] = []) {
     checkRows(put, this.sections);
     if (!Array.isArray(del) || del.some((k) => typeof k !== "string" || k.length > 64)) throw Error("Refused: unknown rows");
