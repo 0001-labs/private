@@ -7,7 +7,7 @@ import { claudeLines, claudeReader, images, INBOX_MAX, readFound, texts, type Li
 import { claudeFiler, type Filer } from "./categorize";
 import { claudeBusinessScanner, type BusinessScanner } from "./business";
 import { rateSeries, type RateStore } from "./rates";
-import { isListCode } from "../shared/idv1";
+import { isListCode } from "../shared/id1";
 import type { Sealed } from "../shared/private/store.ts";
 
 export interface VaultStore {
