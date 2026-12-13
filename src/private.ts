@@ -7,7 +7,11 @@ import { randomBytes } from "@noble/hashes/utils.js";
 
 export const PRIVATE_VERSION = 1;
 
+const encoder = typeof TextEncoder === "undefined" ? null : new TextEncoder();
+const decoder = typeof TextDecoder === "undefined" ? null : new TextDecoder("utf-8", { ignoreBOM: true, fatal: true });
+
 export function utf8(s: string) {
+  if (encoder) return encoder.encode(s);
   const out: number[] = [];
   for (const ch of s) {
     let c = ch.codePointAt(0)!;
@@ -20,6 +24,9 @@ export function utf8(s: string) {
   return Uint8Array.from(out);
 }
 export function fromUtf8(b: Uint8Array) {
+  if (decoder) {
+    try { return decoder.decode(b); } catch {}
+  }
   let out = "";
   for (let i = 0; i < b.length; ) {
     const x = b[i];

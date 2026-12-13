@@ -2,7 +2,9 @@
 
 A library for encrypting records so only the person’s own devices can open them.
 
-Try it from this repository with Node.js 22.12 or later.
+Text uses native UTF-8 codecs when available. The portable fallback works without them.
+
+Run with Node.js 22.12 or later.
 
 ```sh
 pnpm install
