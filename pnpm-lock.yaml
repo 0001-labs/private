@@ -18,6 +18,9 @@ importers:
         specifier: 2.4.0
         version: 2.4.0
     devDependencies:
+      '@0001-labs/id-1':
+        specifier: 9.0.0
+        version: 9.0.0
       '@cloudflare/workers-types':
         specifier: ^5.20261016.1
         version: 5.20261019.1
@@ -35,6 +38,10 @@ importers:
         version: 3.2.7(@types/node@24.19.2)
 
 packages:
+
+  '@0001-labs/id-1@9.0.0':
+    resolution: {integrity: sha512-HmPIiBLoHSsxAwO4zLFH9SdzVGdzFssJQGVIsGAeMhXZHZgK+a138A3v11Pcb5Vr1uV8jLJnmtYpQO5vRcoueQ==}
+    engines: {node: '>=22.18'}
 
   '@cloudflare/workers-types@5.20261019.1':
     resolution: {integrity: sha512-llvvy7WBVhK+OfykyBkG9A7OgsGvgwHSNyU40XGVkiy/xVFy0t/xflyhEBHT+U59yQECZQbmcZsJtqCNnLpIRg==}
@@ -656,6 +663,8 @@ packages:
     hasBin: true
 
 snapshots:
+
+  '@0001-labs/id-1@9.0.0': {}
 
   '@cloudflare/workers-types@5.20261019.1': {}
 
