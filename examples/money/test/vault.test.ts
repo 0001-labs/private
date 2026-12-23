@@ -107,7 +107,7 @@ it("the records key comes back only through its wraps, and the vault knows its o
   expect(() => keysFrom(records, meta)).not.toThrow();
   expect(() => keysFrom(newRecordsKey(), meta)).toThrow("does not open");
   expect(JSON.stringify(meta)).not.toContain(b64(records));
-  expect(fingerprint(meta.publicKey)).toMatch(/^[0-9A-F]{2}( [0-9A-F]{2}){3}$/);
+  expect(fingerprint(meta.publicKey)).toMatch(/^[0-9A-F]{4}( [0-9A-F]{4}){7}$/);
 });
 
 it("what is sealed to a person opens only with their key, and only for its purpose", () => {

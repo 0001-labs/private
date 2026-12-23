@@ -30,7 +30,7 @@ None of these yields a readable record, file or share.
 - **The code that holds the key.** In a browser, the operator serves the page that holds the key and could change it. Publishing this code, and the hash of each released bundle, lets anyone check what was served. An iPhone app's code is fixed in its signed build.
 - **Earlier plain copies.** Point-in-time recovery at the host keeps them for its window after the first lock.
 - **Rollback.** The server could serve an older set of locked rows. Nothing detects this yet.
-- **Key substitution.** The operator could swap a recipient's public key to read a share meant for them. `fingerprint()` exists so people can compare keys out of band, but no screen shows it yet.
+- **Key substitution.** The operator could swap a recipient's public key to read a share meant for them. `fingerprint()` gives 128 bits of each key so two people can compare them outside the product. The product has to show the key it really sealed to.
 - **Lost keys.** If the person loses every device, their passkey and their recovery key, nobody can open the records, including the operator. This is by design.
 
 ## Cryptography

@@ -44,7 +44,7 @@ test("the records key comes back through the recovery key alone; seals open only
   assert.ok(!sealed.includes("Secret"));
   assert.deepEqual(openSealedJson(keys, sealed, "inbox"), { words: "Secret bakery" });
   assert.throws(() => openSealedJson(keys, sealed, "share"));
-  assert.match(fingerprint(meta.publicKey), /^[0-9A-F]{2}( [0-9A-F]{2}){3}$/);
+  assert.match(fingerprint(meta.publicKey), /^[0-9A-F]{4}( [0-9A-F]{4}){7}$/);
 });
 
 test("a platform's own cipher writes and reads the same locked text", async () => {

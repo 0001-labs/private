@@ -217,8 +217,8 @@ export const lockRow = (keys: Pick<Keys, "rows">, section: string, key: string, 
 export const unlockRow = (keys: Pick<Keys, "rows">, section: string, key: string, value: string) => unlockText(keys.rows, value, `row/${section}/${key}`);
 
 export const fingerprint = (publicKey: string) => {
-  const h = sha256(utf8(publicKey));
-  return Array.from(h.subarray(0, 4), (b) => b.toString(16).padStart(2, "0")).join(" ").toUpperCase();
+  const hex = Array.from(sha256(utf8(publicKey)).subarray(0, 16), (b) => b.toString(16).padStart(2, "0")).join("");
+  return hex.toUpperCase().match(/.{4}/g)!.join(" ");
 };
 
 export function recordsKeyFromRecovery(meta: VaultMeta, typed: string) {
