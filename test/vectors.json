@@ -1,0 +1,89 @@
+[
+  {
+    "name": "an empty bucket",
+    "records": "c81779fe2f6fc6650d75e955fd15ab9f098cb4a61f55c265914821fa1c00413a",
+    "secret": "168a92611882a45830d5ac368c2dfb79e42008ac557e03f492df2b90d2e5c200",
+    "text": "[]",
+    "bucket": "2026-01",
+    "recovery": "2T594R-8RGAJ5-GC6NNG-V8RBFV-F7J202-5CANZ0-7X4JVW-NS1MQ5-R800RY",
+    "fingerprint": "AF17 C799 51A3 061C 3413 BA1E A670 912F",
+    "meta": {
+      "v": 1,
+      "publicKey": "JaZHRJL-oW0gWdTPFD6WaDzVRcj1BGmno6EtFCiZQyo",
+      "check": "v1.BO_ak6ezJ8v2eRcI_79H0DT5_vuQPA0mmquwNU5ms1f6fIwSYgYXGrleOVdO",
+      "wraps": [
+        {
+          "kind": "recovery",
+          "wrapped": "v1.-xDRD312iDlx-AMd8mQCLi-2weZHFLFJC4eHuToIr33aubPRC8vL-ZnDF_H8oyXyufCXHtu4vdfS_1wK",
+          "created": "2026-12-24"
+        }
+      ]
+    },
+    "passkey": "v1.-SMdiE5dh5IMcVwxMArV50Z8gUSnxpMzzHS-Bt7NbXH0DV7MxlYwonq-ncrnnLfIBzAcz_P1z_VnnpNn",
+    "device": "v1.FCP1ROOVffrwNSD4Uy4NIllaoygEYyoPVQoB681TG8Q-Q9tjDpXOMOwU4kp85TxrgpTPE1Xasm_LItXI",
+    "row": {
+      "section": "payments",
+      "key": "tKA-aE-adcv7x_tjgiQOqGQ4nh2qDD1c",
+      "value": "v1.HLXaFwK-vvtD2cFZYU_qNbcPUOy5uLs7LXM3Xv64"
+    },
+    "sealed": "s1.QnyeXhgt9z965Ftc8ao23U0ZvMDocqE_GSkD5v6fSW22OyahsE_rOWcbQmBxgL-QYG7LBQld2S_3aK6WErA"
+  },
+  {
+    "name": "a payment in Danish",
+    "records": "aa5946d6aa2048ad1e34dc1bea3b1f5893e79501bbdb18b50fa510f1c0b4519b",
+    "secret": "7db17918daa1ee0025031654652d9bdb9e2d74b9dc989ae1401f3f659504aced",
+    "text": "[{\"id\":\"p1\",\"words\":\"Smørrebrød, 85 kr.\"}]",
+    "bucket": "2026-02",
+    "recovery": "FPRQJ6-6TM7Q0-09832S-A6ABCV-VEF2TX-5SVJC9-NRA03W-ZPB584-NKPGMM",
+    "fingerprint": "C5BD C423 DDDD E3E8 672C 9706 E9B2 B378",
+    "meta": {
+      "v": 1,
+      "publicKey": "R8aD8HSDQZR6LazMtQjWg2W3uSo63iZ9pt_fb930miM",
+      "check": "v1.Jht73LceR39a_uvDqe1qHeUaBCPwsSlA02zNYUEnMS7MHGcIx8P8qS4Fs-hT",
+      "wraps": [
+        {
+          "kind": "recovery",
+          "wrapped": "v1.xdGGgZn7nufXCFYuSgMfNejZj7Pl9VXrPhDLeXJNYVEn7YbQGSO_c0WWweQsvv2ylMtpLcuAhm6nDML0",
+          "created": "2026-12-24"
+        }
+      ]
+    },
+    "passkey": "v1.nJNJ9fAtmu5vUaEitY3qgamMu-8L5RlxfE6cKrNij0QCttgB8V5tf5r2OGdAT9scteWOn64h6YvATVX8",
+    "device": "v1.lJDBF1rrf9lWFg4hxfFT073ElMXssf-zTf0HKkUuNBymrtrOb4eGl7ELBp2mvWZxziFbcTw9RwUpND5j",
+    "row": {
+      "section": "payments",
+      "key": "x3sxt66zaZr_8ZBZC-gJLmAgZgeDrfQx",
+      "value": "v1.XzJiTogzoB3k0jbSoPqdgUu_VNv9VRwGtOPbBr2PXhZRxMAdozBrSNZKsMFvIwy78vRCoK_Jai-i5erCDmXHKuRNVANzBUIU"
+    },
+    "sealed": "s1.vxQPr2j1v5NOlfNd52O0bexpgOu-ygnoofzMuJoIwnnHTjszMOM-kVji8qKbxgE2KFet4p6IMa8p1O_koNjoGmTPgKBLC4CeK3ykA2K6zw1qOF8LS9sp94HWKu5DFZn4q5nDxIqlooc"
+  },
+  {
+    "name": "a payment in Japanese with an emoji",
+    "records": "72ca1914898df90d7cf6e274cd5ff390365d01cbf7ec84f61c541ea3aa26f9cc",
+    "secret": "3f03f7f989df4f8ebccca860fdf4f704e0cfac5954c2fa78e09efe2c4c9ad11e",
+    "text": "[{\"id\":\"p1\",\"words\":\"ラーメン ¥1,200 🍜\"}]",
+    "bucket": "2026-03",
+    "recovery": "7W1ZFY-C9VX7R-XF6CN1-GFVX7Q-0KGCZB-2SAK1F-MY70KV-Z2RK4T-T4F00G",
+    "fingerprint": "9E0B 0F2E 12F3 FC73 1698 D59E 1012 C4B4",
+    "meta": {
+      "v": 1,
+      "publicKey": "KOsfVghh0CMrmt91E8S-YMSyHZq4Fb3uIk7vm-KRFDI",
+      "check": "v1.j175Uw8zfYZQGMH8pP81D0O38xl9LrtGGLDwK6AWY6Twcg963F97eMZmWrOX",
+      "wraps": [
+        {
+          "kind": "recovery",
+          "wrapped": "v1.33TEYEgyszFddVUW1dKSZUruNTM8ReT5aCrBhDodGY93csykadtS75CSkweyf-Tq498NaGqIGbLpJCjP",
+          "created": "2026-12-24"
+        }
+      ]
+    },
+    "passkey": "v1.f2F9RyA_XfwrgTsV1zagQh1e0EmKvsJtFqvlpY5aqdyoDC7QpPe1nWwKLAVes2HhqYgv8DAyXAbKty17",
+    "device": "v1.cFIqJzTVd24lCMkj9GuNObNTLScMmegKx4U5Wspqr3PtaHKjpyovaolCb4w4efrRERArAfrN2fgmbTim",
+    "row": {
+      "section": "payments",
+      "key": "nkedMlaTZCYtGVJ5DhM7cKR4fzWmwCG4",
+      "value": "v1.ce9Zgp2_HL6WzXyUHeDkQy-Fn2KT6OGQItBxdUmwOKG_xO50fEVnHyXOpomGMrxjusF7BqaLfiIQNzuPko4OYHgWoSCAPZrOu8_hg4Q"
+    },
+    "sealed": "s1.u-Oxa2oFsIjP2Ke7DgzJWAH_CgFNLcZGaCrby7ksDE_AjiTNnfc7QovvbPa2Aabw9n1ZgJrKDjlSidbRceZua_hD16PWy-R0WDgkfb9Aycy0WIY16_XiOW2F2_vGaGHTSu06YZuLiKLAL7-9MA"
+  }
+]

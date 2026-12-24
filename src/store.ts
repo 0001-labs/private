@@ -1,4 +1,4 @@
-import { unb64, type LockedRow as VaultRow, type VaultMeta, type Wrap } from "./private.ts";
+import { b64, unb64, type LockedRow as VaultRow, type VaultMeta, type Wrap } from "./private.ts";
 
 type Sql = DurableObjectStorage["sql"];
 
@@ -8,9 +8,17 @@ const ROW_MAX = 1_900_000;
 
 export type Sealed = { id: string; kind: string; body: string; created: number; meta: Record<string, string> };
 
+const isPublicKey = (text: unknown) => {
+  if (typeof text !== "string" || text.length !== 43) return false;
+  try {
+    return b64(unb64(text)) === text;
+  } catch {
+    return false;
+  }
+};
 const isMeta = (v: unknown): v is VaultMeta => {
   const m = v as VaultMeta;
-  return !!m && m.v === 1 && typeof m.publicKey === "string" && unb64(m.publicKey).length === 32 && typeof m.check === "string" && m.check.startsWith("v1.") && Array.isArray(m.wraps) && m.wraps.length <= 20 && m.wraps.every(isWrap);
+  return !!m && m.v === 1 && isPublicKey(m.publicKey) && typeof m.check === "string" && m.check.startsWith("v1.") && Array.isArray(m.wraps) && m.wraps.length <= 20 && m.wraps.every(isWrap);
 };
 const isWrap = (w: Wrap) =>
   !!w &&
@@ -114,7 +122,7 @@ export class VaultTables {
     this.sql.exec("DELETE FROM vault_files WHERE id = ?", id);
   }
   sealedPut(s: Omit<Sealed, "created">) {
-    const count = this.sql.exec<{ n: number }>("SELECT COUNT(*) AS n FROM sealed").toArray()[0].n;
+    const count = this.sql.exec<{ n: number }>("SELECT COUNT(*) AS n FROM sealed WHERE id <> ?", s.id).toArray()[0].n;
     if (count >= INBOX_LIMIT) throw Error("Refused: the inbox is full until its owner opens it");
     this.sql.exec("INSERT OR IGNORE INTO sealed VALUES (?,?,?,?,?)", s.id, s.kind, s.body, JSON.stringify(s.meta), Date.now());
   }
@@ -145,4 +153,5 @@ function checkRows(rows: VaultRow[], sections: readonly string[]) {
       r.value.length > ROW_MAX
     )
       throw Error("Refused: a row that is not locked");
+  if (new Set(rows.map((r) => r.key)).size !== rows.length) throw Error("Refused: the same row twice");
 }

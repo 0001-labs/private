@@ -1,4 +1,4 @@
-import { lockRow, rowKey, unlockRow, type Keys, type LockedRow } from "./private.ts";
+import { lockRow, rowKey, unlockRow, utf8, type Keys, type LockedRow } from "./private.ts";
 
 export type PlainBucket = { section: string; bucket: string; plain: string };
 export type RowCache = Record<string, { section: string; plain: string }>;
@@ -9,6 +9,7 @@ export function changedRows(buckets: PlainBucket[], keys: Pick<Keys, "rows" | "i
   const put: LockedRow[] = [];
   for (const b of buckets) {
     const key = rowKey(keys, b.section, b.bucket);
+    if (next[key]) throw Error("Two buckets have the same name");
     next[key] = { section: b.section, plain: b.plain };
     if (cache[key]?.plain !== b.plain || cache[key]?.section !== b.section) put.push({ section: b.section, key, value: lockRow(keys, b.section, key, b.plain) });
   }
@@ -20,6 +21,7 @@ export function openedRows(rows: LockedRow[], keys: Pick<Keys, "rows">, sections
   const plain: { section: string; plain: string }[] = [];
   for (const row of rows) {
     if (!sections.includes(row.section)) throw Error("An unknown section in the records");
+    if (cache[row.key]) throw Error("The same row twice in the records");
     const value = unlockRow(keys, row.section, row.key, row.value);
     cache[row.key] = { section: row.section, plain: value };
     plain.push({ section: row.section, plain: value });
@@ -37,16 +39,17 @@ export function bucketsOf<T>(section: string, records: T[], bucketOf: (r: T) => 
   }
   for (const [name, rows] of buckets) {
     let part: T[] = [];
-    let size = 0;
+    let size = 1;
     let n = 0;
     const flush = () => {
+      while (n && buckets.has(`${name}#${n}`)) n++;
       out.push({ section, bucket: n ? `${name}#${n}` : name, plain: JSON.stringify(part) });
       n++;
       part = [];
-      size = 0;
+      size = 1;
     };
     for (const r of rows) {
-      const length = JSON.stringify(r).length;
+      const length = utf8(JSON.stringify(r)).length + 1;
       if (part.length && size + length > max) flush();
       part.push(r);
       size += length;

@@ -70,6 +70,7 @@ export function unb64(text: string) {
       out[o++] = (value >> bits) & 255;
     }
   }
+  if (bits === 6 || value & ((1 << bits) - 1)) throw Error("Not base64");
   return out.subarray(0, o);
 }
 
@@ -82,9 +83,13 @@ export const newRecordsKey = () => randomBytes(32);
 
 export const newFileKey = () => randomBytes(32);
 
+function aes(key: Uint8Array, nonce: Uint8Array, aad: string) {
+  if (key.length !== 32) throw Error("A key has 32 bytes");
+  return gcm(key, nonce, utf8(aad));
+}
 export function lock(key: Uint8Array, plain: Uint8Array, aad: string) {
   const nonce = randomBytes(12);
-  const sealed = gcm(key, nonce, utf8(aad)).encrypt(plain);
+  const sealed = aes(key, nonce, aad).encrypt(plain);
   const out = new Uint8Array(12 + sealed.length);
   out.set(nonce);
   out.set(sealed, 12);
@@ -92,7 +97,7 @@ export function lock(key: Uint8Array, plain: Uint8Array, aad: string) {
 }
 export function unlock(key: Uint8Array, locked: Uint8Array, aad: string) {
   if (locked.length < 28) throw Error("Locked data is too short");
-  return gcm(key, locked.subarray(0, 12), utf8(aad)).decrypt(locked.subarray(12));
+  return aes(key, locked.subarray(0, 12), aad).decrypt(locked.subarray(12));
 }
 export type TextCipher = { lock(key: string, text: string, aad: string): string; unlock(key: string, locked: string, aad: string): string };
 let native: TextCipher | null = null;
@@ -206,7 +211,7 @@ export function recoverySecret(text: string) {
     }
   }
   const check = sha256(out);
-  if (clean.slice(52) !== B32[check[0] & 31] + B32[check[1] & 31]) throw Error("That recovery key has a typo");
+  if (value & 15 || clean.slice(52) !== B32[check[0] & 31] + B32[check[1] & 31]) throw Error("That recovery key has a typo");
   return out;
 }
 

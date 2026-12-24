@@ -14,7 +14,7 @@ None of these yields a readable record, file or share.
 ## How
 
 - **The records key is made on the person's device and never sent unwrapped.** The server keeps the public key, a check value, and copies wrapped by secrets it never sees: a passkey's PRF output and a recovery key. Each device keeps its own wrapped copy.
-- **Each record bucket is locked with AES-256-GCM.** Its section and hashed key are associated data, so a row cannot be moved or swapped unnoticed. Bucket keys are HMACs, so ids (which may contain words and amounts) and record counts are hidden.
+- **Each record bucket is locked with AES-256-GCM.** Its section and hashed key are associated data, so a row cannot be moved, swapped or served twice unnoticed. Bucket keys are HMACs, so ids (which may contain words and amounts) and record counts are hidden.
 - **Once a store is locked, the product's plain read and write paths refuse it.** The first lock deletes the plain records in the same transaction.
 - **Senders without the key seal to the person's public key:** an assistant adding payments, or someone sharing a list. Only the person's device opens what they sent.
 
